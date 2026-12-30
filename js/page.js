@@ -61,17 +61,26 @@ const drop = () => { if (!W?.st.held) return; W.st.held = 0; if (moved < 5 && W.
 addEventListener('pointermove', e => { if (!W || calm) return; const nx = e.clientX / innerWidth * 2 - 1, ny = 1 - e.clientY / innerHeight * 2; if (e.pointerType !== 'touch') { W.st.tx = nx; W.st.ty = -ny; } if (t > 7) { W.flash(nx, ny); lean = performance.now(); } }, { passive: true });
 setInterval(() => { if (W && inTrip && t > 7 && !lit && performance.now() - lean > 2500) { const s = performance.now() / 1000; W.st.beamT = [.5 + .24 * Math.sin(s * .6), .62 + .16 * Math.sin(s * .9)]; } }, 60);
 
+/* ---- no 3D here: the long walk folds into a plain page. Keep the reader's place and give the jump links something to land on ---- */
+const off = () => {
+  if (R.classList.contains('no-3d')) return; const b = trip.getBoundingClientRect().bottom, at = says.find(s => tw <= s.b) || says[0];
+  for (const m of trip.querySelectorAll('.mk[id]')) { const s = says.find(s => +m.dataset.t <= s.b), id = m.id; m.removeAttribute('id'); if (s) { const a = document.createElement('i'); a.id = id; a.className = 'at'; s.e.prepend(a); } }
+  W = null; R.classList.remove('is-3d'); R.classList.add('no-3d'); R.style.overflowAnchor = 'none';
+  if (b <= 100) scrollBy({ top: trip.getBoundingClientRect().bottom - b, behavior: 'instant' }); else if (tw > .4) at.e.scrollIntoView({ behavior: 'instant' });
+  onScroll();
+};
+
 /* ---- start ---- */
 place(); onScroll(); addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', () => { place(); W?.fit(W.ratio); if (W) W.dirty = 1; onScroll(); spin(); });
 document.addEventListener('visibilitychange', () => { last = 0; wake(); });
-cv.addEventListener('webglcontextlost', e => { e.preventDefault(); W = null; R.classList.remove('is-3d'); R.classList.add('no-3d'); });
+cv.addEventListener('webglcontextlost', e => { e.preventDefault(); off(); });
 (async () => {
   try {
     const { createWorld } = await import('./world.js'); await Promise.race([Promise.all([document.fonts.load('900 40px "Tilt Neon"'), document.fonts.load('600 20px Barlow')]), new Promise(r => setTimeout(r, 2500))]);
     const w = await createWorld(cv, { calm, lite: matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 500 && (navigator.hardwareConcurrency || 8) <= 4 }); w.fit(Math.min(devicePixelRatio || 1, matchMedia('(pointer:coarse)').matches ? 1.35 : 1.5)); w.onLand = () => { noise(.5, 90, 2.2, 'lowpass'); noise(.4, 3200, .5); };
     w.step(tw, 0); W = w; t = tw; R.classList.add('is-3d'); onScroll(); wake(); setTimeout(() => { w.strike(); lastHit = 0; if (calm) { w.dirty = 1; wake(); } }, calm ? 0 : 650);
     w.photos('img/off.webp', 'img/on.webp').then(() => { w.dirty = 1; wake(); }).catch(() => {});
-  } catch (e) { console.warn('3D is off:', e.message); R.classList.add('no-3d'); }
+  } catch (e) { console.warn('3D is off:', e.message); off(); }
 })();
 
 /* ---- film room: a curved shelf ---- */

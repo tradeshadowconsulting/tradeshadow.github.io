@@ -1,0 +1,20 @@
+/* the flythrough */
+.fly{position:relative;height:1050vh}
+.fs{position:sticky;top:0;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:#05090b url(fly/s/front.webp) 50% 40%/cover}
+@media(max-aspect-ratio:4/5){.fs{background-image:url(fly/s/front_t.webp);background-position:50% 30%}.fly{height:900vh}}
+#fl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}.fly.on #fl{opacity:1}
+.fs::after{content:"";position:absolute;inset:auto 0 0;height:26%;pointer-events:none;background:linear-gradient(transparent,rgba(2,5,6,.62))}
+.fs>.fh,.fs>.fk,.fs>.fr{position:absolute;z-index:2;bottom:clamp(20px,4.5svh,44px);margin:0;text-shadow:0 0 12px #000,0 0 3px #000}
+.fs>.fh{left:var(--g);font:900 clamp(1.5rem,2.6vw,2.3rem)/1 var(--neon);text-transform:uppercase}
+.fs>.fk{right:var(--g);font-weight:600;padding:10px 0;text-underline-offset:6px;text-decoration-thickness:1px;color:#dff5f2}.fs>.fk:hover{color:var(--teal)}
+.fs>.fr{left:var(--g);opacity:0;font:900 clamp(1.7rem,3.2vw,2.9rem)/1 var(--neon);text-transform:uppercase}.fs>.fr b{font-weight:900}.fs>.fr span{display:block;margin-top:8px;font:600 1rem/1 var(--sans);text-transform:none;color:var(--teal);font-variant-numeric:tabular-nums}
+/* the site sits on top of the last screen of the flythrough, and is worn by the laptop until you arrive */
+.trip{margin-top:-100vh;margin-top:-100svh}
+.trip.held .stage{position:fixed;inset:0 0 auto;width:100%;transform-origin:0 0;will-change:transform;z-index:5;pointer-events:none}
+.bar .logo{transition:opacity .4s}.street .bar .logo{opacity:0;pointer-events:none}
+/* no 3D on this device: a still of the same street with the sign lit, cut for three window shapes */
+.fly.off .fs{background:#05090b url(fly/lit-w.webp) 50% 20%/cover}
+@media(max-aspect-ratio:31/20){.fly.off .fs{background-image:url(fly/lit-m.webp);background-position:50% 0}}
+@media(max-aspect-ratio:6/5){.fly.off .fs{background-image:url(fly/lit-t.webp);background-position:50% 30%}}
+.fly.off{height:100vh;height:100svh}.fly.off+.trip{margin-top:0}.fly.off .fh,.fly.off .fk{display:none}
+@media(prefers-reduced-motion:reduce){#fl{transition:none}}

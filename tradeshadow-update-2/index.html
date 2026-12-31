@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TradeShadow</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Real jobs. Real numbers. Real talk. A working sign fabricator in Long Beach, California on what signs cost, how they get built, and where the money leaks.">
+<meta name="theme-color" content="#040606">
+<meta property="og:title" content="TradeShadow: the hardest trade you've never heard of">
+<meta property="og:description" content="Real jobs. Real numbers. Real talk.">
+<meta property="og:image" content="https://tradeshadowconsulting.github.io/tradeshadow.github.io/img/share-shop.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A brick sign shop at dusk with TRADESHADOW in amber neon on the roof">
+<meta property="og:url" content="https://tradeshadowconsulting.github.io/tradeshadow.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/mark.png">
+<link rel="preload" href="fonts/tilt.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip the 3D walk</a>
+<header class="bar"><div class="in">
+  <a class="logo" href="#top"><img src="img/mark.png" alt="" width="480" height="417">TradeShadow</a>
+  <nav id="nav" aria-label="Main"><a href="#trades">The trades</a><a href="#hazards">The danger</a><a href="#filmroom">Film room</a><a href="#trade-secrets">Trade secrets</a><a href="#front-office">Front office</a><a href="#coverage">Service area</a></nav>
+  <button id="snd" aria-pressed="false">Sound off</button><button id="mb" aria-expanded="false" aria-controls="nav">Menu</button>
+</div></header>
+<main id="top">
+<!-- The flythrough. js/shop.js turns scroll into 0 to 1, js/fly.js moves the camera from the street to the laptop.
+     At 1 the laptop screen is exactly the size of the window, and .stage below takes over. -->
+<section class="fly" id="fly" aria-label="Fly through the TradeShadow sign shop">
+  <div class="fs" id="fs">
+    <canvas id="fl" role="img" aria-label="A brick sign shop on a wet city street at dusk, skyscrapers behind it and TRADESHADOW in amber neon on the roof. The doors are open and the lights are on."></canvas>
+    <p class="fh" id="fh">Scroll to walk in</p><a class="fk" id="fk" href="#site">Skip to the site</a>
+    <p class="fr" id="fr" aria-hidden="true"><b id="fn"></b><span id="fd"></span></p>
+  </div>
+</section>
+<!-- One live 3D scene. js/page.js turns scroll into a number from 0 to 8, js/world.js draws it.
+     data-a and data-b say between which numbers a block of text is on screen. -->
+<div class="trip" id="trip"><i class="mk" id="site" data-t="0"></i>
+  <i class="mk" id="trades" data-t="1.28"></i><i class="mk" id="hazards" data-t="4.1"></i><i class="mk" id="breaker" data-t="7.6"></i>
+  <div class="stage" id="stage">
+    <canvas id="gl" role="img" aria-label="A dark lot at night. The TradeShadow TS mark burns in teal and amber neon in front of a steel wall and reflects in the wet ground."></canvas>
+    <div class="say" id="s0" data-a="-1" data-b=".34" style="opacity:1;visibility:visible"><h1><span>The hardest trade</span> <span class="lit">you've never heard of</span></h1><p>Real jobs. Real numbers. Real talk.</p><div class="go"><a class="btn" href="#front-office">Book a call</a><a class="btn line" href="#filmroom">Watch the films</a></div></div>
+    <p class="hint" id="hint">Keep scrolling. Drag the sign to turn it.</p>
+    <p class="say shout" data-a=".42" data-b=".80">Every letter fabricated, and installed by hand.</p>
+    <div class="say" data-a="1.0" data-b="1.36"><h2 class="lit">Take one apart</h2><p>Six divisions of the trade. Every sign you have ever seen was touched by at least three of them before it lit up.</p></div>
+    <div class="say part" data-a="1.372" data-b="1.472"><h3>Gold leaf and lettering</h3><p>Hand-painted and gilded work. The craftsmen the trade is losing fastest.</p></div>
+    <div class="say part" data-a="1.472" data-b="1.572"><h3>Neon</h3><p>Hand-bent glass and gas. A hundred years old, and still nothing else looks like it.</p></div>
+    <div class="say part" data-a="1.572" data-b="1.672"><h3>Fabrication</h3><p>Channel letters, cabinets, and steel. Where signs are born, cut, bent, and welded.</p></div>
+    <div class="say part" data-a="1.672" data-b="1.768"><h3>Electrical</h3><p>LEDs, transformers, and wiring. The part that makes it glow, and the part that fails first when it is cheap.</p></div>
+    <div class="say part" data-a="1.768" data-b="1.852"><h3>Install</h3><p>Boom lifts, anchors, and gravity. The division that puts it on the building and keeps it there.</p></div>
+    <div class="say part" data-a="1.852" data-b="1.925"><h3>Service and repair</h3><p>Outages, retrofits, and rescues. The crew that keeps the lights on after the sale.</p></div>
+    <div class="say" data-a="1.99" data-b="2.355"><h2>Now light it with LED</h2><p>No glass. No high voltage. The same letter, with low voltage modules inside the can.</p></div>
+    <div class="say part" data-a="2.385" data-b="2.51"><h3>Acrylic face</h3><p>White acrylic held in a trim cap. It spreads the light so you see a letter, not a row of dots.</p></div>
+    <div class="say part" data-a="2.51" data-b="2.64"><h3>LED modules</h3><p>Small boards wired in a chain on 12 volts. Space them wrong and hot spots show through the face.</p></div>
+    <div class="say part" data-a="2.64" data-b="2.77"><h3>Aluminum can</h3><p>Bent returns on a flat back, white inside so the light bounces forward.</p></div>
+    <div class="say part" data-a="2.77" data-b="2.9"><h3>Power supply</h3><p>Steps wall power down to 12 volts. When an LED sign goes dark, look here early.</p></div>
+    <div class="say" data-a="2.95" data-b="3.27"><h2 class="teal">Reverse halo lit</h2><p>Flip the idea. The face is solid metal and the light goes out the back.</p></div>
+    <div class="say part" data-a="3.3" data-b="3.42"><h3>Solid metal face</h3><p>No acrylic, no light through the front. By day it reads as a clean metal letter.</p></div>
+    <div class="say part" data-a="3.42" data-b="3.58"><h3>LEDs face the wall</h3><p>The modules sit on a clear back and fire at the wall, not at you.</p></div>
+    <div class="say part" data-a="3.58" data-b="3.71"><h3>Standoffs</h3><p>Spacers hold it off the wall. That gap is the halo, and it wants a smooth, flat wall behind it.</p></div>
+    <p class="say c shout" data-a="3.82" data-b="3.99">Same letter. Three ways to light it.</p>
+    <i id="wire"></i><i id="dot"></i>
+    <div class="say" data-a="4.02" data-b="4.22"><h2>Three ways a sign can hurt you</h2></div>
+    <div class="say" data-a="4.40" data-b="4.93"><h2 class="lit">It falls.</h2><p>A restaurant sign fell and broke in less than a year. That is not a warranty issue. It is a liability hanging over your customers. Before anyone drills into your building, ask how it is attached and who engineered the load. Get the answer in writing.</p><a class="lk" href="https://www.instagram.com/reel/Dg8xw1Fv7VN/" target="_blank" rel="noopener">Watch The Sign That Fell</a></div>
+    <div class="say slim" data-a="5.12" data-b="5.88"><h2 class="lit">It never shows up.</h2><p class="days" id="days">730</p><p>days since payment</p><p>One owner paid $4,500 two years ago and never received the sign. Two years is not a delay. Two years is a disappearance with a receipt.</p><ul class="terms"><li>Half down to start</li><li>Balance when it is up, lit, and right</li></ul><a class="lk" href="https://www.instagram.com/reel/Dg1H8TiuXGL/" target="_blank" rel="noopener">Watch The $4,500 Sign That Never Showed</a></div>
+    <div id="poles" role="group" aria-label="Eleven light poles to test"></div>
+    <div class="say c" data-a="6.18" data-b="6.84" id="s4"><h2 class="lit">It's still hot.</h2><p>A real service call: 11 poles, 7 of them energized, no access to the breaker. From the ground they all look the same.</p><p id="say" role="status"><b>Tap a pole to test it.</b></p></div>
+    <p class="say c shout" data-a="6.92" data-b="7.28">And that's where Rob Conover comes in.</p>
+    <div class="say c" data-a="7.46" data-b="99.00" id="s5"><h2 class="lit" id="lh">Now you light one</h2><div class="thr"><button class="brk" id="big" role="switch" aria-checked="false" aria-labelledby="tl"></button><p id="tl" aria-live="polite">Throw the breaker</p></div></div>
+  </div>
+</div>
+
+<section class="pg" id="work"><div class="in"><h2>This is what right looks like</h2><p class="dim" style="margin-top:20px">One sign, start to finish. Saint Honoré at AREA15 in Las Vegas.</p>
+  <div class="photos">
+    <figure data-k><img src="img/j-frame.webp" width="1400" height="788" loading="lazy" alt="The open back of a long curved awning, showing its welded aluminum frame, on a shop bench"><figcaption><b>Tuesday, 7:45 AM</b>The awning from behind. Aluminum frame, on the bench in Long Beach.</figcaption></figure>
+    <figure data-k><img src="img/j-rob.webp" width="1400" height="788" loading="lazy" alt="Rob on a shop stool with a drill in hand, looking up at the awning"><figcaption><b>Tuesday, 12:11 PM</b>Same awning, other side. That's Rob Conover under it.</figcaption></figure>
+    <figure data-k><img src="img/j-lit.webp" width="1400" height="788" loading="lazy" alt="The Saint Honoré awning lit for the first time before dawn, the crown above it still dark"><figcaption><b>Saturday, 5:39 AM</b>First light in Las Vegas. Awning on, crown still dark.</figcaption></figure>
+  </div></div></section>
+
+<section class="pg" id="filmroom">
+  <div class="in fh"><div><h2 class="lit">Film room</h2><p class="dim">Study the trade like game film. New drops Monday, Wednesday, and Friday at 5:00 PM Pacific.</p></div>
+    <div class="nx" id="schedule">Next drop<b id="next">5:00 PM Pacific</b><span id="cd"></span><br><a class="lk" id="cal" href="https://calendar.google.com/" target="_blank" rel="noopener">Add drops to Google Calendar</a></div></div>
+  <ul class="reel" id="reel" tabindex="0" aria-label="Recent films">
+    <li><a href="https://www.instagram.com/reel/Dg8xw1Fv7VN/" target="_blank" rel="noopener"><img src="img/r-fell.webp" alt="Rob in the work van reading a review about a sign that fell" loading="lazy"><div><h3>The Sign That Fell</h3><p>Installed, then down in under a year. Who engineered the load?</p><u>Watch on Instagram</u></div></a></li>
+    <li><a href="https://www.instagram.com/reel/Dgq4XLShJv2/" target="_blank" rel="noopener"><img src="img/r-hollywood.webp" alt="The Hollywood sign at sunset" loading="lazy"><div><h3>Hollywood: The $21,000 Ad</h3><p>1923. Thirteen letters hauled up the hill by mules to sell houses. The ad outlived the company that built it.</p><u>Watch on Instagram</u></div></a></li>
+    <li><a href="https://www.instagram.com/reel/Dg1H8TiuXGL/" target="_blank" rel="noopener"><img src="img/r-4500.webp" alt="Rob in the truck cab telling the $4,500 sign story" loading="lazy"><div><h3>The $4,500 Sign That Never Showed</h3><p>A disappearance with a receipt, and the payment terms that stop it.</p><u>Watch on Instagram</u></div></a></li>
+    <li><a href="https://youtube.com/shorts/b7Md3Jic5Og" target="_blank" rel="noopener"><img src="img/r-sphere.webp" alt="The Sphere in Las Vegas lit at night" loading="lazy"><div><h3>The $2.3 Billion Sign</h3><p>The Sphere: 580,000 square feet of LED and 167,000 speakers, taken apart in one minute.</p><u>Watch on YouTube</u></div></a></li>
+    <li><a href="https://www.instagram.com/reel/Dg3oCiTOLnq/" target="_blank" rel="noopener"><img src="img/r-riding.webp" alt="Rob driving the work van between jobs" loading="lazy"><div><h3>Riding With Sign Guys</h3><p>The trade from the passenger seat, between jobs.</p><u>Watch on Instagram</u></div></a></li>
+  </ul>
+  <div class="in un" id="recent-work"><p><b>Fresh off the truck:</b> letters going up on a Long Beach family clinic. <a class="lk" href="https://www.instagram.com/reel/DhYgJuNMETB/" target="_blank" rel="noopener">See it on Instagram</a> or <a class="lk" href="https://youtube.com/shorts/2LSS1GQaUy8" target="_blank" rel="noopener">on YouTube</a></p><div class="arr"><button id="pv" aria-label="Previous film">&#8592;</button><button id="nt" aria-label="Next film">&#8594;</button></div></div>
+</section>
+
+<section class="rob" id="roster"><img src="img/rob.webp" width="1080" height="1080" alt="Rob Conover working inside a sign cabinet" loading="lazy">
+  <div><h2>It is in his blood</h2><p class="big">Rob Conover is the founder of TradeShadow. He grew up in his father's shop, the biggest nonunion sign shop in Las Vegas.</p><p class="dim">15 years in the sign trade. Apprenticed in Las Vegas, production manager in Phoenix, now a working sign fabricator and lead installer out of Long Beach. The idea for TradeShadow was born in 2017. No agency. No filter.</p></div></section>
+
+<section class="pg" id="trade-secrets"><div class="band up" data-k><img src="img/crew.webp" alt="A crew in hard hats looking up at the half-built crown sign" loading="lazy"></div><div class="in" style="position:relative"><h2 style="max-width:14ch">The knowledge retires when the sign maker does</h2>
+  <div class="two"><div><h3>Leave yours here before it goes</h3>
+    <form id="sf" novalidate>
+      <label class="hf">Your name<input id="sName" autocomplete="name"></label><label class="hf">Shop and city<input id="sShop"></label>
+      <label class="hf">Years in the trade<input id="sYears" type="number" min="0" max="80" inputmode="numeric"></label>
+      <label class="hf">Division<select id="sCat"><option value="">Pick a division</option><option>Electrical</option><option>Fabrication</option><option>Install</option><option>Service and Repair</option><option>Gold Leaf and Hand Lettering</option><option>Neon</option></select></label>
+      <label>The secret, the lesson<textarea id="sText" rows="6" placeholder="Write it the way you would tell it across the bench. What happened, what you learned, what the next person should do."></textarea></label>
+      <fieldset><legend>Permission to publish</legend><label class="op"><input type="radio" name="perm" id="pCredit" value="credit"><span><b>Publish it with credit</b>Your name, shop, and years run with the lesson.</span></label><label class="op"><input type="radio" name="perm" id="pAnon" value="anon"><span><b>Publish it anonymous</b>No name, no shop attached. Rob still knows who sent it.</span></label></fieldset>
+      <p class="err" id="sErr" role="alert" hidden></p><button class="btn" type="submit">Build my email to Rob</button>
+    </form>
+    <div class="done" id="sOk" hidden><b>Ready. You send it from your own mail app.</b><pre id="sSum"></pre><div><a class="btn" id="sMail" href="mailto:Tradeshadowrob@icloud.com">Open the email to Rob</a><button class="btn line" id="sCopy" type="button">Copy the text</button></div></div></div>
+  <aside><p>The trick that saved a job. The mistake that cost you. The way you were taught to bend, wire, anchor, or gild that nobody teaches anymore.</p><p class="dim">TradeShadow is building a Knowledge Archive of veteran sign makers, recorded in their own shops and filed by division, so apprentices can learn from the hands that built this trade. Outreach is underway now. No interviews are claimed until a maker agrees and the recording happens.</p><p class="dim">Nothing publishes without your permission, and nothing you write here is posted automatically.</p><p>If that maker is you, or you know who it should be: <a class="mail" href="mailto:Tradeshadowrob@icloud.com?subject=Knowledge%20Archive%20interview">Tradeshadowrob@icloud.com</a></p></aside></div></div></section>
+
+<section class="free"><div class="in"><h3>Start with the free sheets.</h3>
+  <a href="https://gokuwolf.gumroad.com/l/riibt" target="_blank" rel="noopener"><b>Before You Sign, Before You Pay, Before It Goes Up</b><p>Six sheets: deposit, quote comparison, channel letter costs, landlord packet, install day, maintenance log.</p><u>Get the six sheets</u></a>
+  <a href="https://gokuwolf.gumroad.com/l/hrkkor" target="_blank" rel="noopener"><b>Proof Approval Sheet and Permit Checklist</b><p>Approve the proof right and know what the permit needs before fabrication starts.</p><u>Get the checklist</u></a></div></section>
+
+<section class="pg" id="front-office"><div class="band lo" data-k><img src="img/lift.webp" alt="A scissor lift working on the Saint Honoré sign at night" loading="lazy"></div><div class="in" style="position:relative">
+  <h2 class="lit" style="max-width:12ch">Book the call before you build</h2><p style="margin-top:22px">Straight talk from a working fabricator and lead installer. Flat price, set length, no hourly meter running.</p>
+  <div class="tags" id="tags"></div>
+  <ol class="how"><li><b>Pick a call</b><p>Choose the length and depth that matches your project.</p></li><li><b>Send the intake</b><p>Name, business, topic, and the times that work for you. That is it.</p></li><li><b>Pay to lock it in</b><p>Payment confirms the booking. Unpaid enquiries do not hold time.</p></li><li><b>Take the call</b><p>Rob confirms your time by email or Instagram once payment clears.</p></li></ol>
+  <div class="two" id="book"><div><h3>Start your booking</h3>
+    <form id="bf" novalidate>
+      <fieldset id="tiers"><legend>Your call</legend></fieldset>
+      <label class="hf">Your name<input id="fName" autocomplete="name"></label><label class="hf">Business or project<input id="fBiz" autocomplete="organization"></label>
+      <label>Email, so Rob can confirm your time<input id="fMail" type="email" autocomplete="email" placeholder="you@business.com"></label>
+      <label>What is the call about?<textarea id="fTopic" placeholder="Location, type of sign, and where you are stuck. Two or three lines is plenty."></textarea></label>
+      <label>Times that work, Monday to Friday, daytime<textarea id="fTimes" rows="2" placeholder="Tuesday morning, Thursday after 1pm, or Friday midday"></textarea></label>
+      <p class="err" id="bErr" role="alert" hidden></p>
+      <button class="btn" type="submit">Review booking and payment</button>
+    </form>
+    <div class="done" id="bOk" hidden><b>Two steps left: send it to Rob, then pay to hold the time.</b><pre id="bSum"></pre><div><a class="btn" id="bMail" href="mailto:Tradeshadowrob@icloud.com">Open the email to Rob</a><a class="btn" id="bPay" target="_blank" rel="noopener" href="https://gokuwolf.gumroad.com/l/btwii">Pay on Gumroad</a><button class="btn line" id="bCopy" type="button">Copy booking details</button></div><p class="dim">If the email button does nothing, copy the details and send them to Tradeshadowrob@icloud.com.</p></div></div>
+  <aside><h3>Before you book</h3><p>Rob takes calls Monday through Friday, in the daytime, between shop and install work. Give two or three times that work. He confirms the exact one after you pay.</p><p class="dim">Your details go to Rob only. Nothing you send here is posted or shared publicly.</p><p class="dim">Calls are advice and planning only. No permit filing, fabrication, or install work is included. If you hire TradeShadow for the job, final scope is agreed in writing after the call.</p><p>Questions first? <a class="mail" href="mailto:Tradeshadowrob@icloud.com">Tradeshadowrob@icloud.com</a> or <a class="mail" href="https://www.instagram.com/_tradeshadow/" target="_blank" rel="noopener">@_tradeshadow</a></p></aside></div>
+</div></section>
+
+<section class="pg area" id="coverage"><div class="in"><h2>Where the truck rolls</h2><ul>
+  <li><h3 class="lit">Long Beach</h3><p>Home field. The shop and the fab bench are here, so surveys, fabrication, install, and service all start in Long Beach.</p></li>
+  <li><h3>Los Angeles</h3><p>Full install and service coverage: storefronts, cabinets, and channel letters, permitted and hung by the same crew that built them.</p></li>
+  <li><h3>Orange County</h3><p>Fabrication, install, and service, from single storefronts to multi-site rollouts on one schedule.</p></li></ul></div></section>
+</main>
+<footer><div class="stage" id="end"><div class="kill"><p id="kt">Kill the power on your way out.</p><button class="brk" id="main" role="switch" aria-checked="true" aria-label="Main power"></button></div></div>
+  <div class="in"><nav class="soc" aria-label="Social media"><a href="https://www.instagram.com/_tradeshadow" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@TradeShadow" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@tradeshadowrob" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/profile.php?id=61575553902785" target="_blank" rel="noopener">Facebook</a><a href="https://www.threads.com/@_tradeshadow" target="_blank" rel="noopener">Threads</a><a href="https://x.com/_TradeShadow" target="_blank" rel="noopener">X</a><a href="https://www.pinterest.com/tradeshadow/" target="_blank" rel="noopener">Pinterest</a><a href="mailto:Tradeshadowrob@icloud.com">Tradeshadowrob@icloud.com</a></nav>
+  <small>Rob Conover, TradeShadow, Long Beach, California. Filmed and fabricated in Long Beach. Sphere footage: Video by Jeff Nash, CC BY 3.0, via Wikimedia Commons. Steel, concrete and asphalt surfaces: Poly Haven, CC0.</small></div></footer>
+<script type="module" src="js/shop.js"></script>
+<script type="module" src="js/page.js"></script>
+</body>
+</html>

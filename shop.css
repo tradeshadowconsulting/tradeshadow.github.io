@@ -12,5 +12,9 @@
 .trip{margin-top:-100vh;margin-top:-100svh}
 .trip.held .stage{position:fixed;inset:0 0 auto;width:100%;transform-origin:0 0;will-change:transform;z-index:5;pointer-events:none}
 .bar .logo{transition:opacity .4s}.street .bar .logo{opacity:0;pointer-events:none}
-.fly.off{height:100svh}.fly.off+.trip{margin-top:0}.fly.off .fh,.fly.off .fk{display:none}
+/* no 3D on this device: a still of the same street with the sign lit, cut for three window shapes */
+.fly.off .fs{background:#05090b url(fly/lit-w.webp) 50% 20%/cover}
+@media(max-aspect-ratio:31/20){.fly.off .fs{background-image:url(fly/lit-m.webp);background-position:50% 0}}
+@media(max-aspect-ratio:6/5){.fly.off .fs{background-image:url(fly/lit-t.webp);background-position:50% 30%}}
+.fly.off{height:100vh;height:100svh}.fly.off+.trip{margin-top:0}.fly.off .fh,.fly.off .fk{display:none}
 @media(prefers-reduced-motion:reduce){#fl{transition:none}}

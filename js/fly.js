@@ -107,7 +107,8 @@ export async function createFly(cv, dir, o = {}) {
       if (Z < ZD) { const [city, shop] = meta.scenes.front.layers; draw('front', city);
         const SZ = 16, dz = SZ - Z;
         if (Z < 9) { /* the sign stands on the roof line, behind the shop */
-          const cap = tall ? 112 : 92, wmax = tall ? 560 : 880, hh0 = cap / S.cap, kk = Math.min(1, wmax / (hh0 * S.ar * (1 - 2 * S.pad / S.ar))), hh = hh0 * kk, ww = hh * S.ar, base = tall ? 124 : 134, y1 = base + S.pad * hh, y0 = y1 - hh, cx = tall ? 560 : 556;
+          const cap = tall ? 112 : 92, wmax = tall ? 560 : Math.min(880, vw / (cover * 1.045) * .87),   /* always fits the window, whatever its shape */
+            hh0 = cap / S.cap, kk = Math.min(1, wmax / (hh0 * S.ar * (1 - 2 * S.pad / S.ar))), hh = hh0 * kk, ww = hh * S.ar, base = tall ? 124 : 120 + 14 * kk, y1 = base + S.pad * hh, y0 = y1 - hh, cx = tall ? 560 : 556;
           const toX = x => ((x - 520) / F * SZ - X) / dz * proj[0] + shx, toY = y => -(((y - 359) / F * SZ - Y) / dz * proj[1] + shy); S.r = [toX(cx - ww / 2), toY(y0), toX(cx + ww / 2), toY(y1)];
           gl.useProgram(L.p); gl.bindVertexArray(quad); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(L.u.img, 0); gl.uniform1f(L.u.t, st.t); gl.uniform1f(L.u.on, st.on); gl.uniform4f(L.u.r, ...S.r); gl.bindTexture(gl.TEXTURE_2D, S.st); gl.uniform1f(L.u.mir, -1); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.bindTexture(gl.TEXTURE_2D, S.t); gl.uniform1f(L.u.mir, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
         /* through the open doors: the real shop, warmed while you are still on the street */

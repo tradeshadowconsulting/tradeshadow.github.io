@@ -14,7 +14,7 @@ $('snd').onclick = () => { snd = !snd; try { if (!ac) { ac = new (self.AudioCont
 const ROAD = [1.5, 5.6, 4.6, 4.6, 2.7, 2.5, 2.3, 1.8], N = ROAD.length, SUM = ROAD.reduce((a, b) => a + b);
 const toT = p => { let x = clamp(p) * SUM; for (let i = 0; i < N; i++) { if (x <= ROAD[i]) return i + x / ROAD[i]; x -= ROAD[i]; } return N; };
 const toP = t => { const i = Math.min(N - 1, Math.floor(t)); return (ROAD.slice(0, i).reduce((a, b) => a + b, 0) + (t - i) * ROAD[i]) / SUM; };
-const place = () => { const h = trip.offsetHeight - stage.offsetHeight; for (const m of trip.querySelectorAll('.mk')) m.style.top = toP(+m.dataset.t) * h + 84 + 'px'; };
+const place = () => { const h = trip.offsetHeight - stage.offsetHeight; for (const m of trip.querySelectorAll('.mk')) m.style.top = m.id === 'site' ? '86px' : toP(+m.dataset.t) * h + 84 + 'px'; };
 const says = [...document.querySelectorAll('.say')].map(e => ({ e, a: +e.dataset.a, b: +e.dataset.b, part: e.classList.contains('part'), o: -1 }));
 const show = (e, o) => { e.style.opacity = o; e.style.visibility = o > .01 ? 'visible' : 'hidden'; };
 let t = 0, tw = 0, inTrip = true, inEnd = false, last = 0, raf = 0, lit = false, slow = 0, seen = 0;
@@ -35,7 +35,7 @@ function loop(now) {
   if (!calm || t !== tw || W.dirty) { W.dirty = 0; wake(); }
 }
 const wake = () => { if (!raf && W) { raf = requestAnimationFrame(loop); } };
-const onScroll = () => { const r = trip.getBoundingClientRect(), vh = stage.offsetHeight; tw = toT(-r.top / (r.height - vh)); inTrip = r.bottom > 0; const f = end.getBoundingClientRect(); inEnd = !inTrip && f.top < innerHeight && f.bottom > 0;
+const onScroll = () => { const r = trip.getBoundingClientRect(), vh = stage.offsetHeight; tw = toT(-r.top / (r.height - vh)); inTrip = r.bottom > 0 && !self.flyHold; const f = end.getBoundingClientRect(); inEnd = !inTrip && f.top < innerHeight && f.bottom > 0;
   $('nav').parentNode.parentNode.classList.toggle('solid', r.bottom < 80 && !inEnd);
   const home = inEnd ? end : stage; if (cv.parentNode !== home && (inEnd || inTrip)) { home.prepend(cv); W?.fit(W.ratio); } if (!inTrip && !inEnd) { last = 0; setHum(0); } if (!W) words(); wake(); depth(); };
 
@@ -63,7 +63,7 @@ setInterval(() => { if (W && inTrip && t > 7 && !lit && performance.now() - lean
 
 /* ---- no 3D here: the long walk folds into a plain page. Keep the reader's place and give the jump links something to land on ---- */
 const off = () => {
-  if (R.classList.contains('no-3d')) return; const b = trip.getBoundingClientRect().bottom, at = says.find(s => tw <= s.b) || says[0];
+  if (R.classList.contains('no-3d')) return; self.flyOff?.(); const b = trip.getBoundingClientRect().bottom, at = says.find(s => tw <= s.b) || says[0];
   for (const m of trip.querySelectorAll('.mk[id]')) { const s = says.find(s => +m.dataset.t <= s.b), id = m.id; m.removeAttribute('id'); if (s) { const a = document.createElement('i'); a.id = id; a.className = 'at'; s.e.prepend(a); } }
   W = null; R.classList.remove('is-3d'); R.classList.add('no-3d'); R.style.overflowAnchor = 'none';
   if (b <= 100) scrollBy({ top: trip.getBoundingClientRect().bottom - b, behavior: 'instant' }); else if (tw > .4) at.e.scrollIntoView({ behavior: 'instant' });
@@ -71,10 +71,11 @@ const off = () => {
 };
 
 /* ---- start ---- */
-place(); onScroll(); addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', () => { place(); W?.fit(W.ratio); if (W) W.dirty = 1; onScroll(); spin(); });
+place(); addEventListener('fly', () => onScroll()); onScroll(); addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', () => { place(); W?.fit(W.ratio); if (W) W.dirty = 1; onScroll(); spin(); });
 document.addEventListener('visibilitychange', () => { last = 0; wake(); });
 cv.addEventListener('webglcontextlost', e => { e.preventDefault(); off(); });
 (async () => {
+  await self.flyReady;   /* let the street load first */
   try {
     const { createWorld } = await import('./world.js'); await Promise.race([Promise.all([document.fonts.load('900 40px "Tilt Neon"'), document.fonts.load('600 20px Barlow')]), new Promise(r => setTimeout(r, 2500))]);
     const w = await createWorld(cv, { calm, lite: matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 500 && (navigator.hardwareConcurrency || 8) <= 4 }); w.fit(Math.min(devicePixelRatio || 1, matchMedia('(pointer:coarse)').matches ? 1.35 : 1.5)); w.onLand = () => { noise(.5, 90, 2.2, 'lowpass'); noise(.4, 3200, .5); };

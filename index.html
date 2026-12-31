@@ -13,6 +13,7 @@
 <link rel="icon" href="img/mark.png">
 <link rel="preload" href="fonts/tilt.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="shop.css">
 </head>
 <body>
 <a class="skip" href="#work">Skip the 3D walk</a>
@@ -22,14 +23,23 @@
   <button id="snd" aria-pressed="false">Sound off</button><button id="mb" aria-expanded="false" aria-controls="nav">Menu</button>
 </div></header>
 <main id="top">
+<!-- The flythrough. js/shop.js turns scroll into 0 to 1, js/fly.js moves the camera from the street to the laptop.
+     At 1 the laptop screen is exactly the size of the window, and .stage below takes over. -->
+<section class="fly" id="fly" aria-label="Fly through the TradeShadow sign shop">
+  <div class="fs" id="fs">
+    <canvas id="fl" role="img" aria-label="A brick sign shop on a wet city street at dusk, skyscrapers behind it and TRADESHADOW in amber neon on the roof. The doors are open and the lights are on."></canvas>
+    <p class="fh" id="fh">Scroll to walk in</p><a class="fk" id="fk" href="#site">Skip to the site</a>
+    <p class="fr" id="fr" aria-hidden="true"><b id="fn"></b><span id="fd"></span></p>
+  </div>
+</section>
 <!-- One live 3D scene. js/page.js turns scroll into a number from 0 to 8, js/world.js draws it.
      data-a and data-b say between which numbers a block of text is on screen. -->
-<div class="trip" id="trip">
+<div class="trip" id="trip"><i class="mk" id="site" data-t="0"></i>
   <i class="mk" id="trades" data-t="1.28"></i><i class="mk" id="hazards" data-t="4.1"></i><i class="mk" id="breaker" data-t="7.6"></i>
   <div class="stage" id="stage">
     <canvas id="gl" role="img" aria-label="A dark lot at night. The TradeShadow TS mark burns in teal and amber neon in front of a steel wall and reflects in the wet ground."></canvas>
     <div class="say" id="s0" data-a="-1" data-b=".34" style="opacity:1;visibility:visible"><h1><span>The hardest trade</span> <span class="lit">you've never heard of</span></h1><p>Real jobs. Real numbers. Real talk.</p><div class="go"><a class="btn" href="#front-office">Book a call</a><a class="btn line" href="#filmroom">Watch the films</a></div></div>
-    <p class="hint" id="hint">Scroll to walk in. Drag the sign to turn it.</p>
+    <p class="hint" id="hint">Keep scrolling. Drag the sign to turn it.</p>
     <p class="say shout" data-a=".42" data-b=".80">Every letter fabricated, and installed by hand.</p>
     <div class="say" data-a="1.0" data-b="1.36"><h2 class="lit">Take one apart</h2><p>Six divisions of the trade. Every sign you have ever seen was touched by at least three of them before it lit up.</p></div>
     <div class="say part" data-a="1.372" data-b="1.472"><h3>Gold leaf and lettering</h3><p>Hand-painted and gilded work. The craftsmen the trade is losing fastest.</p></div>
@@ -125,6 +135,7 @@
 <footer><div class="stage" id="end"><div class="kill"><p id="kt">Kill the power on your way out.</p><button class="brk" id="main" role="switch" aria-checked="true" aria-label="Main power"></button></div></div>
   <div class="in"><nav class="soc" aria-label="Social media"><a href="https://www.instagram.com/_tradeshadow" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@TradeShadow" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@tradeshadowrob" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/profile.php?id=61575553902785" target="_blank" rel="noopener">Facebook</a><a href="https://www.threads.com/@_tradeshadow" target="_blank" rel="noopener">Threads</a><a href="https://x.com/_TradeShadow" target="_blank" rel="noopener">X</a><a href="https://www.pinterest.com/tradeshadow/" target="_blank" rel="noopener">Pinterest</a><a href="mailto:Tradeshadowrob@icloud.com">Tradeshadowrob@icloud.com</a></nav>
   <small>Rob Conover, TradeShadow, Long Beach, California. Filmed and fabricated in Long Beach. Sphere footage: Video by Jeff Nash, CC BY 3.0, via Wikimedia Commons. Steel, concrete and asphalt surfaces: Poly Haven, CC0.</small></div></footer>
+<script type="module" src="js/shop.js"></script>
 <script type="module" src="js/page.js"></script>
 </body>
 </html>
